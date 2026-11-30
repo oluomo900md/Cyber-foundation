@@ -1,0 +1,217 @@
+# Linux Fundamental Basics
+
+## Overview
+This repository documents my practical learning in Linux fundamentals
+as part of my cybersecurity training. It covers accessing the Linux
+Command Line Interface (CLI), basic commands, file management, and
+secure file transfer.
+
+## What I Learned
+
+### 1. Accessing the Linux Command Line Interface (CLI)
+
+Learned how to access the CLI locally through:
+- Text login
+- GNOME Menus (CentOS)
+- GNOME Shell (Fedora)
+- KDE (Kubuntu)
+
+Learned how to access the CLI remotely through:
+- SSH command, with the basic syntax: `ssh username@hostname`
+- Graphical programs such as PuTTY, one of the most common tools to access the CLI
+
+Also learned the difference between using my personal username on my own server vs using `git` as the username for GitHub.
+
+### 2. Basic Commands
+Learned how to use the following basic commands:
+- `who` - Shows who is logged into the system
+- `tty` - Shows the current terminal
+- `hostname` - Shows the current hostname
+- `file` - Identifies the type of a file
+- `history` - Shows all previous commands, with `!` to execute a command directly from history
+
+### 3. Getting Help in Linux
+Learned how to get help around the system with:
+- `man` - The go-to manual for command documentation
+- `info` - Detailed info pages
+- `--help` - Viewing syntax and options for a command
+- `whatis` - Brief description of a command
+
+Also learned how to interpret usage syntax and options used with commands.
+
+### 4. Manipulating Files and Directories
+Learned how to navigate and inspect the filesystem:
+- `pwd` - Shows the current directory
+- `ls` - Lists the contents of a directory, with useful options
+- `cd` - Changes directory, using the concepts of absolute path and relative path
+
+### 5. Reading Files
+Learned how to read files with:
+- `cat` - Concatenates files and prints to standard output
+- `head` - Outputs the first 10 lines of a file by default
+- `tail` - Outputs the last lines of a file
+- `more` - Outputs one page at a time
+- `less` - Like `more`, with additional features for navigation
+
+### 6. Organizing Files
+Learned how to organize files using:
+- `touch` - Creates a file
+- `mkdir` - Creates a directory
+- `cp` - Copies files
+- `mv` - Moves or renames files
+- `rmdir` - Removes an empty directory
+- `rm` - Removes files and directories with options
+- `ln` - Creates links, including hard links and symbolic links
+
+Also learned how to use multiple options with commands, e.g. `ls -l`, `cd -`, `cd /`, `cp -ri`, `rm -ri`, `mkdir -p`, `ln -s`, and TAB completion for commands, file paths, and file names.
+
+### 7. Managing Files with Wildcards
+Learned how to manage a large number of files using name expansion:
+- `*` - Matches any number of characters. Example: `ls file*`
+- `?` - Matches a single character. Example: `ls file?`
+- `[ ]` - Matches a set of characters. Example: `ls file[12]`
+- `[^ ]` - Negates a set. Example: `ls file[^12]`
+- `{ }` - Creates multiple files and directories. Example: `mkdir dir{1,2,3}`
+
+### 8. Transferring Files to/from a Remote System
+Learned how to transfer files using `scp` (Secure Copy Protocol), which uses SSH for secure transfer.
+
+Basic syntax:
+scp /path/to/file username@hostname:/destination/path.
+
+### 9. Downloading Files from a Remote System
+Learned how to fetch data from a remote system (another computer) using the `curl` command.
+Basic syntax:
+curl <URL> [option]
+e.g. curl https://fedora.example.com -o sample.tar
+
+### 10. Editing Files from the CLI with nano
+Learned how to edit and modify file content with `nano`. I also learned there are other editors like `vi`, `vim`, `emacs`, and `sed`.
+Basic syntax:
+nano [filename]
+To modify the editor:
+nano ~/.nanorc
+
+### 11. Access Control and Basic File Permissions
+I understand what permissions mean:
+
+ Permission       File              Directory
+| r | View the content of a file | View the content of a directory |
+| w | Change the content of a file | Change the content of a directory |
+| x | Run the file as a command (for binaries and scripts) | Access the content of the directory |
+
+I can read a long listing:
+
+- - r w - r - - r - - . 1 root root 83 Nov 28 2026 /etc/hosts
+
+Where:
+The first `-` means it is a file. The other `-` means no permission.
+`.` means advanced permissions.
+The first `root` is the owner name, and the second `root` is the group name.
+`83` is the file size.
+`Nov 28 2026` is the date.
+`/etc/hosts` is the file name/path.
+
+### 12. Finding Out Who I Am and What Groups I Belong To
+`id` - Shows who you are on a system, and what groups you belong to. e.g. `id root`, `id visitor`.
+`groups` - Shows the groups you are a member of.
+`whoami` - Shows who you are logged in as.
+
+### 13. Escalating Privileges with su and sudo
+Learned how to switch users to be able to make edits on files, with:
+`su` - Runs a command as a substitute user. Basic syntax: `su - [username]`
+`sudo` - Executes a command one time as another user.
+
+### 14. Changing File Permissions
+Learned how to change permissions on a file with:
+`chmod` - Basic syntax: `chmod [option] mode filename`. The mode can be symbolic (`rwx` with `+ - =`) or octal. e.g. `chmod u+rwx,g-wx,o-rwx example/`, `chmod 740 example/`
+
+### 15. Changing File Owner and Group
+Learned how to change a file owner and group. A password and user account must be available.
+The command:
+`chown` - Basic syntax: `chown [owner]:[group] filename`. e.g. `chown oluomo:u0_a302 linux_basic`
+
+### 16. Stringing Commands Together
+Learned how to join commands together with:
+`|` (pipe) - Joins two or more commands. The output of one command becomes the input of the next. Basic syntax: `CMD1 | CMD2 | CMD3 | ...` e.g. `grep 'failed password' auth.log | awk '{print $11}' | sort | uniq -c | sort -nr | head -10`
+`;` (semicolon) - Runs more than one command.
+`||` (Logical OR)
+`&&` (Logical AND)
+
+### 17. Locating Files on the System
+Learned how to use the `find` command to locate files by name, size, type, date, permissions, and more.
+Basic syntax:
+- `find [where to search] [what to search] [what to do]`.
+         Where: `where to search` = path/directory, `what to search` = `-name`, `-perm`, `-type`, `-cmin`, etc., `what to do` = actions.
+         Actions can be: `-delete`, `-ls`, `-exec`, etc.
+
+### 18. Identifying Text Files Containing a Specific Pattern
+Learned how to filter and spot patterns with the `grep` command.
+`grep` - Basic syntax: `grep [option] pattern [file]`.
+
+### 19. Searching the Content of a File for a Pattern
+Learned how to use `grep` to search for more than just a word.
+`.` e.g. `grep 'c.t' regex`
+`[ ]` e.g. `grep 'c[aeiou]t' regex`
+`^` e.g. `grep -r "^ssh" ~`
+`$` e.g. `grep "bash$"`
+`\` e.g. `grep "c\.t"`
+`*` e.g. `grep -r "c.*t"`
+POSIX character class e.g. `grep 'c[[:alpha:][:space:]]t' README.md`
+
+### 20. Process Management
+Learned how to use and recall the pipe symbol `|`.
+Learned how to list processes running on my system with:
+`top` - Shows process activity in real time.
+`ps` - Reports a snapshot of current processes. Basic syntax: `ps [option]`. The `ps` command varies between terminals.
+`jobs` - Displays the status of jobs (with `fg` and `bg`).
+
+### 21. Managing a Running Process
+`kill` - Terminates a process. e.g. `kill PID`, `kill -s kill PID`, `kill -9 PID`.
+
+### 22. Viewing Available System Resources
+`lscpu` - Shows information on CPU architecture.
+`free` - Checks memory.
+`vmstat` - Shows virtual memory statistics.
+`df` - Shows disk info for the file system.
+`du` - Shows disk usage of files.
+
+### 23. Saving the Output of a Command to a File
+`>` - Output redirection.
+`>>` - Append redirection.
+`&>` - Sends both error messages and output to one place.
+`2>/dev/null` - Hides error messages.
+Learned how to redirect input, with:
+`<` - Redirects input. e.g. `tr 'a-z' 'A-Z' < README.md`
+`tr` - Translates characters.
+
+### 24. Command Substitution
+Learned how to substitute a command inside another command, with:
+$(CMD)   and  `CMD`
+
+### 25. Creating Shortcuts with alias
+`alias` - Basic syntax: `alias [name=[command]]`. e.g. `alias home='clear; cd ~; ls -l'`
+`\` - Use a backslash to run the real command that has an alias.
+`unalias` - Deletes an alias. Basic syntax: `unalias option_name`. e.g. `unalias home`.
+
+### 26. Customizing Environment Variables
+Learned how to set a value for a local variable. Basic syntax:
+`NAME="Value"` e.g. `EDITOR="/var/bin/vi"`
+`export` - Creates an environment variable. Basic syntax: `export NAME="Value"`. e.g. `export EDITOR`.
+Also learned how to view variables available on my shell, with:
+`set`
+`env` - Views environment variables.
+`which` - Searches `$PATH` for executable files matching the filename(s).
+`echo` - Shows variable values.
+
+### 27. Configuring Shell Options
+Learned how to change basic configuration settings and shell options, with:
+`set -o` - Basic syntax: `set -o option_name` e.g. `set -o ignoreeof`
+`shopt` - e.g. `shopt -s cdspell` and `shopt -u cdspell`.
+
+### 28. Saving Configuration by Editing Login and Shell Startup Scripts
+Learned how to save shell customization, with:
+`vi ~/.bashrc`
+`vi ~/.bash_profile`
+To view them, run `ls -a` in the home directory.
+
