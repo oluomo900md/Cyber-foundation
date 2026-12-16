@@ -9,8 +9,6 @@ cat > ~/mykey
 chmod 600 ~/mykey
 ssh -i ~/mykey bandit14@bandit.labs.overthewire.org -p 2220
 
-## Repeat to check
-
 Lesson:
 - Private key = your identity, not a password
 - You cannot chmod the original, it belongs to bandit14
