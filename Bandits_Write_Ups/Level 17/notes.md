@@ -7,9 +7,6 @@ That changed line in the NEW file is the password for next level.
 ## Command
 diff passwords.old passwords.new
 
-Output:
-42c42
-
 ## Rule
 < = OLD, throw away
 > = NEW, this is the password
