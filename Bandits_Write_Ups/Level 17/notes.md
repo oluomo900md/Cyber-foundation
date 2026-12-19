@@ -8,8 +8,8 @@ That changed line in the NEW file is the password for next level.
 diff passwords.old passwords.new
 
 ## Rule
-< = OLD, throw away
-> = NEW, this is the password
+'<' = OLD, throw away
+'>' = NEW, this is the password
 
 ## Lesson
 - diff compares files line by line.
