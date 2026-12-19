@@ -9,6 +9,7 @@ diff passwords.old passwords.new
 
 ## Rule
 '<' = OLD, throw away
+
 '>' = NEW, this is the password
 
 ## Lesson
